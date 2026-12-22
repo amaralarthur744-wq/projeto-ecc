@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECC · Paróquia Cristo Rei — Salto/SP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background-color: #FAF6EE;
+      color: #1E242B;
+    }
+    .font-serif-editorial {
+      font-family: 'Lora', serif;
+    }
+    .filter-btn.active {
+      color: #132A4A;
+      border-bottom: 2px solid #C8921E;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Cabeçalho Profissional -->
+  <header class="w-full bg-[#132A4A] text-[#FAF8F5] border-b-4 border-[#C8921E] sticky top-0 z-40">
+    <!-- Faixa superior institucional -->
+    <div class="w-full bg-[#0D1E36] border-b border-[#1F3A5F]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 py-1.5 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-[#CBD5E1]">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-[#E5B84B] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2" fill="currentColor" />
+          </svg>
+          <span class="truncate">ECC · Salto/SP</span>
+        </span>
+        <span class="hidden sm:inline text-[#E5B84B] font-medium">Diocese de Jundiaí</span>
+      </div>
+    </div>
+
+    <!-- Barra principal -->
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <!-- Logo / Emblema + Título -->
+      <a href="#" class="flex items-center gap-3 group min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 border-2 border-[#C8921E] bg-[#0D1E36] overflow-hidden shrink-0">
+          <img
+            src="cristo-rei.jpg"
+            alt="Cristo Rei"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+        <div class="flex flex-col leading-snug min-w-0">
+          <span class="font-serif-editorial text-base sm:text-xl tracking-wide text-white truncate">
+            ECC <span class="text-[#E5B84B] mx-0.5">·</span> Cristo Rei
+          </span>
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#CBD5E1] font-light truncate">
+            Família, Projeto de Deus
+          </span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#E5DFD5]">
+        <a href="#o-ecc" class="hover:text-[#E5B84B] border-b-2 border-transparent hover:border-[#E5B84B] pb-0.5 transition-colors">O ECC</a>
+        <a href="#galeria" class="hover:text-[#E5B84B] border-b-2 border-transparent hover:border-[#E5B84B] pb-0.5 transition-colors">Galeria</a>
+        <a href="#missas" class="hover:text-[#E5B84B] border-b-2 border-transparent hover:border-[#E5B84B] pb-0.5 transition-colors">Missas</a>
+        <a href="#contato" class="hover:text-[#E5B84B] border-b-2 border-transparent hover:border-[#E5B84B] pb-0.5 transition-colors">Contato</a>
+        <a
+          href="https://www.instagram.com/ecc.paroquiacristorei/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-[#C8921E] text-[#132A4A] font-semibold px-4 py-2 text-xs uppercase tracking-wider hover:bg-[#E5B84B] transition-colors flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          Instagram
+        </a>
+      </nav>
+
+      <!-- Botão Menu Mobile -->
+      <button
+        id="menu-toggle"
+        aria-label="Abrir menu"
+        class="md:hidden shrink-0 text-xs font-semibold uppercase tracking-widest text-[#E5B84B] border border-[#E5B84B] px-3 py-1.5 focus:outline-none"
+      >
+        Menu
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0E2038] border-t border-[#1F3A5F] px-6 py-6 space-y-4 text-base text-[#E5DFD5]">
+      <a href="#o-ecc" class="mobile-link block py-1 hover:text-[#E5B84B] border-b border-[#1F3A5F]/60">O ECC</a>
+      <a href="#galeria" class="mobile-link block py-1 hover:text-[#E5B84B] border-b border-[#1F3A5F]/60">Galeria</a>
+      <a href="#missas" class="mobile-link block py-1 hover:text-[#E5B84B] border-b border-[#1F3A5F]/60">Missas</a>
+      <a href="#contato" class="mobile-link block py-1 hover:text-[#E5B84B] border-b border-[#1F3A5F]/60">Contato</a>
+      <a
+        href="https://www.instagram.com/ecc.paroquiacristorei/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full inline-flex items-center justify-center gap-2 bg-[#C8921E] text-[#132A4A] font-semibold px-4 py-3 text-xs uppercase tracking-wider mt-3"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+        Seguir no Instagram
+      </a>
+    </div>
+  </header>
+
+  <!-- Seção Principal (Hero) — Imagem no topo e texto centralizado no celular -->
+  <section class="w-full bg-[#FDF3D7] border-b-2 border-[#E5C97B]">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-10 sm:py-16 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-14 items-center">
+      
+      <!-- Coluna da Imagem Principal (Aparece primeiro no celular, à direita no PC) -->
+      <div class="md:col-span-6 order-first md:order-last flex flex-col items-center md:items-end">
+        <div class="w-56 sm:w-72 md:w-full md:max-w-md aspect-square bg-white border-4 border-[#132A4A] p-2">
+          <img
+            src="familia-projeto-de-deus.jpg"
+            alt="Família, Projeto de Deus - ECC Paróquia Cristo Rei"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div class="hidden md:flex w-full max-w-md justify-between text-xs text-[#4B5563] font-medium mt-3 px-1">
+          <span>Família, Projeto de Deus</span>
+          <span>Salto/SP</span>
+        </div>
+      </div>
+
+      <!-- Coluna de Texto (Centralizada no celular, alinhada à esquerda no PC) -->
+      <div class="md:col-span-6 space-y-5 text-center md:text-left">
+        <p class="inline-block bg-[#132A4A] text-[#E5B84B] text-[11px] uppercase tracking-[0.2em] font-semibold px-3.5 py-1.5">
+          Paróquia Cristo Rei · Salto/SP
+        </p>
+
+        <h1 class="font-serif-editorial text-3xl sm:text-4xl md:text-5xl text-[#132A4A] leading-[1.15]">
+          Encontro de Casais com Cristo
+        </h1>
+
+        <div class="w-16 h-[3px] bg-[#A64B2A] mx-auto md:mx-0"></div>
+
+        <p class="text-[#2D3748] text-base sm:text-lg leading-relaxed max-w-md mx-auto md:mx-0">
+          Um serviço-escola da Igreja em favor da evangelização das famílias na Paróquia Cristo Rei. Caminhamos juntos fortalecendo o matrimônio, a fé e a vida em comunidade.
+        </p>
+
+        <blockquote class="bg-[#FAF6EE] border-l-4 border-[#C8921E] px-5 py-3.5 max-w-md mx-auto md:mx-0 text-left">
+          <p class="font-serif-editorial italic text-[#132A4A] text-base sm:text-lg">
+            “Onde reina o amor, Deus ali está.”
+          </p>
+          <footer class="text-xs text-[#6B7280] mt-1">
+            Inspirado em 1 João 4,16
+          </footer>
+        </blockquote>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 sm:gap-6 pt-2 text-sm">
+          <a href="#galeria" class="bg-[#132A4A] text-white font-semibold px-6 py-3 hover:bg-[#1E3F6E] transition-colors">
+            Ver registros da comunidade →
+          </a>
+          <a href="#o-ecc" class="text-[#132A4A] font-medium border-b-2 border-[#A64B2A] py-0.5 hover:text-[#A64B2A] transition-colors">
+            Conheça nossa caminhada
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Seção O ECC (com a foto da Paróquia) -->
+  <section id="o-ecc" class="w-full bg-[#FAF6EE] border-b border-[#E5DFD5]">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-16 sm:py-24 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start">
+      
+      <!-- Coluna da Esquerda -->
+      <div class="md:col-span-4 space-y-5 text-center md:text-left">
+        <div class="space-y-3">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#A64B2A] font-semibold">Sobre nós</p>
+          <h2 class="font-serif-editorial text-3xl text-[#132A4A] leading-tight">O ECC na Paróquia Cristo Rei</h2>
+          <div class="w-12 h-[3px] bg-[#C8921E] mx-auto md:mx-0"></div>
+        </div>
+
+        <figure class="pt-1 max-w-sm mx-auto md:mx-0">
+          <div class="bg-white border-2 border-[#132A4A] p-1.5">
+            <img
+              src="paroquia.jpg"
+              alt="Fachada da Paróquia Cristo Rei em Salto/SP"
+              class="w-full aspect-[4/3] object-cover"
+            />
+          </div>
+          <figcaption class="text-xs text-[#6B7280] mt-2.5 flex justify-between px-0.5">
+            <span>Paróquia Cristo Rei</span>
+            <span>Salto/SP</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Coluna da Direita -->
+      <div class="md:col-span-8 space-y-6 text-[#3E4651] leading-relaxed">
+        <p class="text-lg sm:text-xl text-[#1E242B] leading-relaxed">
+          O Encontro de Casais com Cristo nasceu para despertar nos casais a alegria de viver o sacramento do matrimônio no seio da Igreja e da comunidade paroquial.
+        </p>
+        <p class="text-base leading-relaxed">
+          Na nossa paróquia, buscamos acolher cada família como ela está, promovendo momentos de oração, diálogo sincero, formação contínua e serviço pastoral. Mais do que um fim de semana de retiro, o ECC é um caminho de perseverança no Pós-Encontro, nas equipes de trabalho e na participação ativa das celebrações.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-[#E5DFD5]">
+          <!-- Cartão Família -->
+          <div class="bg-[#E6EEF7] border-t-4 border-[#132A4A] p-6 space-y-2">
+            <h3 class="font-serif-editorial text-lg text-[#132A4A]">Família</h3>
+            <p class="text-sm text-[#2D3748] leading-relaxed">
+              Fortalecimento dos laços conjugais e do diálogo entre pais e filhos à luz do Evangelho.
+            </p>
+          </div>
+
+          <!-- Cartão Espiritualidade -->
+          <div class="bg-[#FBF0CF] border-t-4 border-[#C8921E] p-6 space-y-2">
+            <h3 class="font-serif-editorial text-lg text-[#132A4A]">Espiritualidade</h3>
+            <p class="text-sm text-[#2D3748] leading-relaxed">
+              Vida de oração em casal, adoração e participação fiel na Eucaristia e nas missas mensais.
+            </p>
+          </div>
+
+          <!-- Cartão Serviço -->
+          <div class="bg-[#F5E4DC] border-t-4 border-[#A64B2A] p-6 space-y-2">
+            <h3 class="font-serif-editorial text-lg text-[#132A4A]">Serviço</h3>
+            <p class="text-sm text-[#2D3748] leading-relaxed">
+              Engajamento nas pastorais da paróquia e acolhimento fraterno aos novos casais.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Galeria -->
+  <section id="galeria" class="w-full bg-white border-b border-[#E5DFD5]">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b-2 border-[#E5DFD5]">
+        <div class="space-y-2 text-center md:text-left">
+          <p class="text-xs uppercase tracking-[0.2em] text-[#A87612] font-semibold">Memórias</p>
+          <h2 class="font-serif-editorial text-3xl text-[#132A4A]">Galeria da Comunidade</h2>
+        </div>
+
+        <!-- Filtros -->
+        <div class="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-3 text-sm text-[#6B7280]">
+          <button class="filter-btn active pb-1 transition-colors" data-filter="todos">Todos</button>
+          <button class="filter-btn pb-1 hover:text-[#132A4A] transition-colors" data-filter="encontros">Encontros</button>
+          <button class="filter-btn pb-1 hover:text-[#132A4A] transition-colors" data-filter="missas">Missas Mensais</button>
+          <button class="filter-btn pb-1 hover:text-[#132A4A] transition-colors" data-filter="espiritualidade">Espiritualidade</button>
+        </div>
+      </div>
+
+      <!-- Grade de Fotos -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 pt-12">
+        
+        <!-- Item 1 -->
+        <figure class="gallery-item group cursor-pointer" data-category="encontros" data-title="29º Encontro de Casais com Cristo" data-caption="Celebração de encerramento do 29º ECC na Paróquia Cristo Rei.">
+          <div class="aspect-[4/3] bg-[#F3EFE6] border-b-4 border-[#132A4A] overflow-hidden flex items-center justify-center">
+            <img src="encontrao-ecc.jpg" alt="29º Encontro de Casais com Cristo" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden flex-col items-center justify-center text-center p-6 text-xs text-[#6B7280]">
+              <span class="font-medium text-[#132A4A] mb-1">Espaço para foto</span>
+              <span>Salve como: encontrao-ecc.jpg</span>
+            </div>
+          </div>
+          <figcaption class="mt-4 space-y-1">
+            <p class="font-serif-editorial text-lg text-[#132A4A]">29º Encontro de Casais</p>
+            <p class="text-xs text-[#A87612] font-semibold uppercase tracking-wide">Encontros · Paróquia Cristo Rei</p>
+          </figcaption>
+        </figure>
+
+        <!-- Item 2 -->
+        <figure class="gallery-item group cursor-pointer" data-category="missas" data-title="Missa Mensal das Famílias" data-caption="Casais servindo na liturgia e acolhida da Missa Mensal do ECC.">
+          <div class="aspect-[4/3] bg-[#F3EFE6] border-b-4 border-[#C8921E] overflow-hidden flex items-center justify-center">
+            <img src="missa-mensal.jpg" alt="Missa Mensal das Famílias" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden flex-col items-center justify-center text-center p-6 text-xs text-[#6B7280]">
+              <span class="font-medium text-[#132A4A] mb-1">Espaço para foto</span>
+              <span>Salve como: missa-mensal.jpg</span>
+            </div>
+          </div>
+          <figcaption class="mt-4 space-y-1">
+            <p class="font-serif-editorial text-lg text-[#132A4A]">Missa Mensal do ECC</p>
+            <p class="text-xs text-[#A87612] font-semibold uppercase tracking-wide">Missas Mensais · Altar</p>
+          </figcaption>
+        </figure>
+
+        <!-- Item 3 -->
+        <figure class="gallery-item group cursor-pointer" data-category="espiritualidade" data-title="Momento de Espiritualidade e Partilha" data-caption="Equipe de casais e famílias reunida em momento de formação e espiritualidade do ECC.">
+          <div class="aspect-[4/3] bg-[#F3EFE6] border-b-4 border-[#A64B2A] overflow-hidden flex items-center justify-center">
+            <img src="espiritualidade-ecc.jpg" alt="Momento de Espiritualidade e Partilha" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden flex-col items-center justify-center text-center p-6 text-xs text-[#6B7280]">
+              <span class="font-medium text-[#132A4A] mb-1">Espaço para foto</span>
+              <span>Salve como: espiritualidade-ecc.jpg</span>
+            </div>
+          </div>
+          <figcaption class="mt-4 space-y-1">
+            <p class="font-serif-editorial text-lg text-[#132A4A]">Espiritualidade e Comunidade</p>
+            <p class="text-xs text-[#A64B2A] font-semibold uppercase tracking-wide">Espiritualidade · Pós-Encontro</p>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Missas Mensais -->
+  <section id="missas" class="w-full bg-[#FDF3D7] border-t-4 border-[#C8921E]">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-16 sm:py-24 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+      <div class="md:col-span-5 space-y-4 text-center md:text-left">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#A64B2A] font-semibold">Vida Paroquial</p>
+        <h2 class="font-serif-editorial text-3xl md:text-4xl text-[#132A4A] leading-tight">
+          Missas Mensais &amp; Pós-Encontro
+        </h2>
+        <div class="w-14 h-[3px] bg-[#132A4A] mx-auto md:mx-0"></div>
+        <p class="text-[#2D3748] leading-relaxed pt-2">
+          Todos os meses nos reunimos como família ECC na Paróquia Cristo Rei para celebrar a Santa Missa, agradecer pelas graças alcançadas e renovar o nosso sim ao chamado de Cristo.
+        </p>
+      </div>
+
+      <div class="md:col-span-7 space-y-5">
+        <div class="bg-white border-l-4 border-[#132A4A] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="font-serif-editorial text-lg text-[#132A4A]">Missa Mensal do ECC</span>
+          <span class="text-sm font-medium text-[#A87612]">Confira a data mensal no Instagram</span>
+        </div>
+
+        <div class="bg-white border-l-4 border-[#C8921E] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="font-serif-editorial text-lg text-[#132A4A]">Reuniões de Pós-Encontro</span>
+          <span class="text-sm text-[#3E4651]">Salão Paroquial Cristo Rei</span>
+        </div>
+
+        <div class="bg-white border-l-4 border-[#A64B2A] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="font-serif-editorial text-lg text-[#132A4A]">Local</span>
+          <span class="text-sm text-[#3E4651]">Paróquia Cristo Rei · Salto/SP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé / Contato -->
+  <footer id="contato" class="w-full bg-[#132A4A] text-[#E5DFD5] border-t-4 border-[#A64B2A]">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-6 space-y-3 text-center md:text-left">
+        <h3 class="font-serif-editorial text-2xl text-white">ECC · Paróquia Cristo Rei</h3>
+        <p class="text-sm text-[#CBD5E1] max-w-md mx-auto md:mx-0 leading-relaxed">
+          Encontro de Casais com Cristo — Salto, São Paulo. Acompanhe nossas novidades, datas das missas mensais e inscrições pelos nossos canais oficiais.
+        </p>
+      </div>
+
+      <div class="md:col-span-6 flex flex-col items-center md:items-end space-y-5 text-sm">
+        <a
+          href="https://www.instagram.com/ecc.paroquiacristorei/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-[#C8921E] text-[#132A4A] font-semibold px-6 py-3 hover:bg-[#E5B84B] transition-colors flex items-center gap-2"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          @ecc.paroquiacristorei →
+        </a>
+        <p class="text-xs text-[#94A3B8]">
+          © 2026 ECC · Paróquia Cristo Rei — Salto/SP
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox (Visualização ampliada da foto) -->
+  <div id="lightbox" class="hidden fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4">
+    <button id="lightbox-close" class="absolute top-6 right-6 text-white text-sm tracking-widest uppercase hover:text-[#E5B84B]">
+      Fechar ✕
+    </button>
+    <div class="max-w-3xl w-full text-center space-y-4">
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] mx-auto object-contain bg-black" />
+      <div>
+        <h4 id="lightbox-title" class="font-serif-editorial text-xl text-white"></h4>
+        <p id="lightbox-caption" class="text-sm text-[#CBD5E1] mt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Menu mobile (abre e fecha sozinho ao clicar em um link)
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Filtro da galeria
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        galleryItems.forEach((item) => {
+          const category = item.getAttribute('data-category');
+          if (filter === 'todos' || category === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    galleryItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        if (!img || img.style.display === 'none') return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxTitle.textContent = item.getAttribute('data-title');
+        lightboxCaption.textContent = item.getAttribute('data-caption');
+        lightbox.classList.remove('hidden');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
